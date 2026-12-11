@@ -1,0 +1,7 @@
+drwxrws--T 2 root finance  4096 Dec 11 08:16 /opt/SecureDocs
+drwxrws--- 2 root music    4096 Dec 11 08:08 /usr/local/share/Music
+drwxrws--- 2 root research 4096 Dec 11 08:11 /usr/local/share/Research
+
+music:x:1001:labuser
+research:x:1002:master,project4
+finance:x:1005:akuntan1,akuntan2

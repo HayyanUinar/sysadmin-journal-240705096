@@ -1,0 +1,80 @@
+    1  whoami && hostnamectl && ip -br a
+    2  sudo apt update && sudo apt upgrade -y
+    3  lsblk && sudo vgs && sudo lvs
+    4  exit
+    5  # Orientasi & FHS
+    6  pwd; ls -la; id; uname -a; cat /etc/os-release
+    7  ls /; ls /etc | head -20; ls /var/log; ls /proc | head -20; head -5 /proc/meminfo
+    8  sudo ss -tulpn
+    9  git config --global user.name "Muhammad Hayyan"
+   10  git config --global user.email "240705096@student.ar-raniry.ac.id"
+   11  git config --global init.defaultBranch main
+   12  ssh-keygen -t ed25519 -C "github-sysadmin-lab"
+   13  cat ~/.ssh/id_ed25519.pub
+   14  ssh -T git@github.com
+   15  cd ~
+   16  git clone git@github.com:HayyanUinar/sysadmin-journal-240705096.git
+   17  cd sysadmin-journal-240705096
+   18  mkdir -p minggu-01
+   19  { hostnamectl; echo; lsblk; echo; sudo vgs; echo; sudo lvs; echo; ip -br a; } > minggu-01/bukti-lingkungan.txt
+   20  nano minggu-01/decision-log.md
+   21  git push -u origin main
+   22  cd
+   23  clear
+   24  mkdir -p ~/sysadmin-journal-240705096/minggu-02
+   25  cd sysadmin-journal-240705096
+   26  git push -u origin main
+   27  cd
+   28  whoami; id; groups
+   29  head -3 /etc/passwd; tail -3 /etc/passwd
+   30  getent passwd labuser; getent group sudo
+   31  ls -l /etc/passwd /etc/shadow
+   32  sudo head -3 /etc/shadow
+   33  sudo groupadd music
+   34  sudo usermod -aG music $(whoami)
+   35  sudo mkdir -p /usr/local/share/Music
+   36  sudo chown :music /usr/local/share/Music
+   37  sudo chmod 770 /usr/local/share/Music
+   38  sudo chmod g+s /usr/local/share/Music
+   39  ls -ld /usr/local/share/Music
+   40  touch /usr/local/share/Music/coba.mp3
+   41  exit
+   42  id && umask
+   43  touch /usr/local/share/Music/lagu_baru.mp3
+   44  ls -l /usr/local/share/Music/lagu_baru.mp3
+   45  sudo groupadd research
+   46  sudo useradd -m -s /bin/bash master
+   47  sudo useradd -m -s /bin/bash project4
+   48  sudo usermod -aG research master
+   49  sudo usermod -aG research project4
+   50  sudo mkdir -p /usr/local/share/Research
+   51  sudo chown :research /usr/local/share/Research
+   52  sudo chmod 2770 /usr/local/share/Research
+   53  ls -ld /usr/local/share/Research
+   54  sudo -u master bash -c 'umask 0002 && echo "baris dari master" > /usr/local/share/Research/riset.txt'
+   55  sudo -u project4 bash -c 'echo "tambahan dari project4" >> /usr/local/share/Research/riset.txt'
+   56  cat /usr/local/share/Research/riset.txt
+   57  ls -l /usr/local/share/Research/riset.txt
+   58  sudo cat /usr/local/share/Research/riset.txt
+   59  sudo ls -l /usr/local/share/Research/riset.txt
+   60  cd /tmp
+   61  umask 0022; touch f1; mkdir d1
+   62  umask 0027; touch f2; mkdir d2
+   63  umask 0077; touch f3; mkdir d3
+   64  ls -ld f1 f2 f3 d1 d2 d3
+   65  umask 0002; rm -rf f1 f2 f3 d1 d2 d3
+   66  cd
+   67  sudo groupadd finance
+   68  sudo useradd -m -s /bin/bash akuntan1
+   69  sudo useradd -m -s /bin/bash akuntan2
+   70  sudo usermod -aG finance akuntan1
+   71  sudo usermod -aG finance akuntan2
+   72  sudo mkdir -p /opt/SecureDocs
+   73  sudo chown :finance /opt/SecureDocs
+   74  sudo chmod 3770 /opt/SecureDocs
+   75  ls -ld /opt/SecureDocs
+   76  sudo -u akuntan1 bash -c 'umask 0002 && echo "Laporan Q1" > /opt/SecureDocs/laporan.txt'
+   77  sudo -u akuntan2 bash -c 'echo "Revisi akuntan2" >> /opt/SecureDocs/laporan.txt'
+   78  sudo -u akuntan2 rm /opt/SecureDocs/laporan.txt
+   79  cd ~/sysadmin-journal-240705096
+   80  history | tail -n 80 > minggu-02/command-log.txt
