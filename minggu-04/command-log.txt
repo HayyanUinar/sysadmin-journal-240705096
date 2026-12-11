@@ -1,0 +1,120 @@
+   75  sudo usermod -aG finance akuntan2
+   76  sudo mkdir -p /opt/SecureDocs
+   77  sudo chown :finance /opt/SecureDocs
+   78  sudo chmod 3770 /opt/SecureDocs
+   79  ls -ld /opt/SecureDocs
+   80  sudo -u akuntan1 bash -c 'umask 0002 && echo "Laporan Q1" > /opt/SecureDocs/laporan.txt'
+   81  sudo -u akuntan2 bash -c 'echo "Revisi akuntan2" >> /opt/SecureDocs/laporan.txt'
+   82  sudo -u akuntan2 rm /opt/SecureDocs/laporan.txt
+   83  cd ~/sysadmin-journal-240705096
+   84  history | tail -n 80 > minggu-02/command-log.txt
+   85  { ls -ld /usr/local/share/Music /usr/local/share/Research /opt/SecureDocs; echo; getent group music research finance; } > minggu-02/bukti-permission.txt
+   86  nano minggu-02/decision-log.md
+   87  git add . && git commit -m "Minggu 2: user, group, permission + decision log" && git push
+   88  cd
+   89  sudo poweroff
+   90  lslbk
+   91  lsblk
+   92  sudo vgs
+   93  sudo pvcreate /dev/sdb && sudo pvs
+   94  sudo vgcreate vg_data /dev/sdb && sudo vgs
+   95  sudo lvcreate -L 2G -n lv_storage vg_data && sudo lvs
+   96  sudo mkfs.ext4 /dev/vg_data/lv_storage
+   97  sudo mkdir -p /mnt/data
+   98  sudo mount /dev/vg_data/lv_storage /mnt/data
+   99  df -h /mnt/data
+  100  echo "uji LVM $(date)" | sudo tee /mnt/data/uji.txt
+  101  cat /mnt/data/uji.txt
+  102  lsblk && sudo pvdisplay /dev/sdb && sudo vgdisplay vg_data && sudo lvdisplay /dev/vg_data/lv_storage
+  103  findmnt /var; df -h /var; sudo du -sh /var 2>/dev/null; sudo vgs
+  104  command -v rsync || sudo apt install -y rsync
+  105  sudo lvcreate -L 5G -n var ubuntu-vg
+  106  sudo mkfs.ext4 /dev/ubuntu-vg/var
+  107  sudo mkdir /new_var
+  108  sudo mount /dev/ubuntu-vg/var /new_var
+  109  sudo rsync -aHAX --numeric-ids /var/ /new_var/
+  110  sudo mv /var /old_var
+  111  sudo mkdir /var
+  112  sudo mount --bind /new_var /var
+  113  findmnt /var
+  114  sudo cp /etc/fstab /etc/fstab.bak
+  115  echo '/dev/mapper/ubuntu--vg-var /var ext4 defaults 1 2' | sudo tee -a /etc/fstab
+  116  tail -3 /etc/fstab
+  117  sudo findmnt --verify --verbose
+  118  sudo mount -a && echo "fstab OK, aman untuk reboot"
+  119  sudo reboot
+  120  findmnt /var && df -h /var && sudo journalctl -n 5 --no-pager
+  121  sudo rm -rf /old_var /new_var
+  122  echo '/dev/mapper/vg_data-lv_storage /mnt/data ext4 defaults 0 2' | sudo tee -a /etc/fstab
+  123  sudo findmnt --verify --verbose && sudo mount -a
+  124  df -h /mnt/data && cat /mnt/data/uji.txt
+  125  sudo lvcreate -L 1G -n lv_project ubuntu-vg
+  126  sudo mkfs.ext4 /dev/ubuntu-vg/lv_project
+  127  sudo mkdir -p /mnt/project
+  128  sudo mount /dev/ubuntu-vg/lv_project /mnt/project
+  129  df -h /mnt/project
+  130  sudo lvresize -L 1.5G --resizefs /dev/ubuntu-vg/lv_project
+  131  sudo lvs && df -h /mnt/project
+  132  cd ~/sysadmin-journal-240705096
+  133  mkdir -p minggu-03
+  134  { lsblk; echo; sudo pvs; echo; sudo vgs; echo; sudo lvs; echo; findmnt /var; echo; cat /etc/fstab; } > minggu-03/bukti-lvm.txt
+  135  history | tail -n 100 > minggu-03/command-log.txt
+  136  nano minggu-03/decision-log.md
+  137  git add . && git commit -m "Minggu 3: LVM, migrasi /var, decision log" && git push
+  138  cd
+  139  sudo poweroff
+  140  ip -br link
+  141  ip -br a
+  142  ip route
+  143  resolvectl status | head -20
+  144  ping -c 3 10.0.2.2 && ping -c 3 8.8.8.8 && tracepath -n 8.8.8.8
+  145  sudo ss -tulpn
+  146  ifconfig; netstat -tulpn
+  147  sudo ip addr add 192.168.56.20/24 dev enp0s8
+  148  sudo ip link set enp0s8 up
+  149  ip -br a
+  150  ping -c 3 192.168.56.20
+  151  exit
+  152  sudo reboot
+  153  ip -br a
+  154  ls -l /etc/netplan/
+  155  sudo cat /etc/netplan/*.yaml
+  156  sudo nano /etc/netplan/60-hostonly.yaml
+  157  ip -br link
+  158  sudo nano /etc/netplan/60-hostonly.yaml
+  159  netplan try
+  160  sudo nano /etc/netplan/60-hostonly.yaml
+  161  netplan try
+  162  sudo netplan try
+  163  sudo chmod 600 /etc/netplan/60-hostonly.yaml
+  164  sudo netplan try
+  165  ip -br a && ip route
+  166  sudo nano /etc/netplan/60-hostonly.yaml
+  167  sudo reboot
+  168  ip -br a && ip route
+  169  cd /tmp && python3 -m http.server 8080 &
+  170  curl -s http://localhost:8080 | head -3
+  171  sudo ss -tulpn | grep 8080
+  172  command -v nft || sudo apt install -y nftables
+  173  sudo nft list ruleset
+  174  sudo nft add table inet filter
+  175  sudo nft 'add chain inet filter input { type filter hook input priority 0; policy accept; }'
+  176  sudo nft add rule inet filter input tcp dport 8080 drop
+  177  sudo nft list ruleset
+  178  sudo nft -a list chain inet filter input
+  179  sudo nft delete rule inet filter input handle 2
+  180  sudo nft add rule inet filter input icmp type echo-request drop
+  181  sudo nft -a list chain inet filter input
+  182  sudo nft delete rule inet filter input handle 3
+  183  sudo iptables -t filter -A INPUT -p tcp --dport 8080 -j DROP
+  184  sudo iptables -L INPUT -n --line-numbers
+  185  sudo nft list ruleset
+  186  sudo iptables -D INPUT -p tcp --dport 8080 -j DROP
+  187  sudo nft flush ruleset
+  188  sudo iptables -F
+  189  pkill -f "http.server 8080"
+  190  sudo nft list ruleset
+  191  cd ~/sysadmin-journal-240705096
+  192  mkdir -p minggu-04
+  193  { ip -br a; echo; ip route; echo; sudo cat /etc/netplan/60-hostonly.yaml; echo; sudo ss -tulpn; } > minggu-04/bukti-jaringan.txt
+  194  history | tail -n 120 > minggu-04/command-log.txt
