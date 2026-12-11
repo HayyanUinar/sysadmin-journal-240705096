@@ -1,0 +1,44 @@
+NAME                      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+loop0                       7:0    0 63.9M  1 loop /snap/core20/2318
+loop1                       7:1    0   87M  1 loop /snap/lxd/29351
+loop2                       7:2    0 38.8M  1 loop /snap/snapd/21759
+sda                         8:0    0   30G  0 disk 
+├─sda1                      8:1    0    1M  0 part 
+├─sda2                      8:2    0    2G  0 part /boot
+└─sda3                      8:3    0   28G  0 part 
+  ├─ubuntu--vg-ubuntu--lv 253:1    0   10G  0 lvm  /
+  ├─ubuntu--vg-var        253:2    0    5G  0 lvm  /var
+  └─ubuntu--vg-lv_project 253:3    0  1.5G  0 lvm  /mnt/project
+sdb                         8:16   0   10G  0 disk 
+└─vg_data-lv_storage      253:0    0    2G  0 lvm  /mnt/data
+
+  PV         VG        Fmt  Attr PSize   PFree  
+  /dev/sda3  ubuntu-vg lvm2 a--  <28.00g <11.50g
+  /dev/sdb   vg_data   lvm2 a--  <10.00g  <8.00g
+
+  VG        #PV #LV #SN Attr   VSize   VFree  
+  ubuntu-vg   1   3   0 wz--n- <28.00g <11.50g
+  vg_data     1   1   0 wz--n- <10.00g  <8.00g
+
+  LV         VG        Attr       LSize  Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  lv_project ubuntu-vg -wi-ao----  1.50g                                                    
+  ubuntu-lv  ubuntu-vg -wi-ao---- 10.00g                                                    
+  var        ubuntu-vg -wi-ao----  5.00g                                                    
+  lv_storage vg_data   -wi-ao----  2.00g                                                    
+
+TARGET SOURCE                     FSTYPE OPTIONS
+/var   /dev/mapper/ubuntu--vg-var ext4   rw,relatime
+
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a
+# device; this may be used with UUID= as a more robust way to name devices
+# that works even if disks are added and removed. See fstab(5).
+#
+# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+# / was on /dev/ubuntu-vg/ubuntu-lv during curtin installation
+/dev/disk/by-id/dm-uuid-LVM-SNf8padXEsMg89deBeXj1rHZeD7Dcxn77HerGoNdlBT29WW92wjVIrjmfHMpOCeH / ext4 defaults 0 1
+# /boot was on /dev/sda2 during curtin installation
+/dev/disk/by-uuid/4e235ca3-bac7-4812-b654-ff86974e4d4b /boot ext4 defaults 0 1
+/dev/mapper/ubuntu--vg-var /var ext4 defaults 1 2
+/dev/mapper/vg_data-lv_storage /mnt/data ext4 defaults 0 2

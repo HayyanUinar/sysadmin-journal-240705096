@@ -1,0 +1,100 @@
+   36  sudo chown :music /usr/local/share/Music
+   37  sudo chmod 770 /usr/local/share/Music
+   38  sudo chmod g+s /usr/local/share/Music
+   39  ls -ld /usr/local/share/Music
+   40  touch /usr/local/share/Music/coba.mp3
+   41  exit
+   42  whoami && hostnamectl && ip -br a
+   43  sudo apt update && upgrade -y
+   44  lsbk && sudo vgs &&  sudo lvs
+   45  lsblk && sudo vgs &&  sudo lvs
+   46  id && umask
+   47  touch /usr/local/share/Music/lagu_baru.mp3
+   48  ls -l /usr/local/share/Music/lagu_baru.mp3
+   49  sudo groupadd research
+   50  sudo useradd -m -s /bin/bash master
+   51  sudo useradd -m -s /bin/bash project4
+   52  sudo usermod -aG research master
+   53  sudo usermod -aG research project4
+   54  sudo mkdir -p /usr/local/share/Research
+   55  sudo chown :research /usr/local/share/Research
+   56  sudo chmod 2770 /usr/local/share/Research
+   57  ls -ld /usr/local/share/Research
+   58  sudo -u master bash -c 'umask 0002 && echo "baris dari master" > /usr/local/share/Research/riset.txt'
+   59  sudo -u project4 bash -c 'echo "tambahan dari project4" >> /usr/local/share/Research/riset.txt'
+   60  cat /usr/local/share/Research/riset.txt
+   61  ls -l /usr/local/share/Research/riset.txt
+   62  sudo cat /usr/local/share/Research/riset.txt
+   63  sudo ls -l /usr/local/share/Research/riset.txt
+   64  cd /tmp
+   65  umask 0022; touch f1; mkdir d1
+   66  umask 0027; touch f2; mkdir d2
+   67  umask 0077; touch f3; mkdir d3
+   68  ls -ld f1 f2 f3 d1 d2 d3
+   69  umask 0002; rm -rf f1 f2 f3 d1 d2 d3
+   70  cd
+   71  sudo groupadd finance
+   72  sudo useradd -m -s /bin/bash akuntan1
+   73  sudo useradd -m -s /bin/bash akuntan2
+   74  sudo usermod -aG finance akuntan1
+   75  sudo usermod -aG finance akuntan2
+   76  sudo mkdir -p /opt/SecureDocs
+   77  sudo chown :finance /opt/SecureDocs
+   78  sudo chmod 3770 /opt/SecureDocs
+   79  ls -ld /opt/SecureDocs
+   80  sudo -u akuntan1 bash -c 'umask 0002 && echo "Laporan Q1" > /opt/SecureDocs/laporan.txt'
+   81  sudo -u akuntan2 bash -c 'echo "Revisi akuntan2" >> /opt/SecureDocs/laporan.txt'
+   82  sudo -u akuntan2 rm /opt/SecureDocs/laporan.txt
+   83  cd ~/sysadmin-journal-240705096
+   84  history | tail -n 80 > minggu-02/command-log.txt
+   85  { ls -ld /usr/local/share/Music /usr/local/share/Research /opt/SecureDocs; echo; getent group music research finance; } > minggu-02/bukti-permission.txt
+   86  nano minggu-02/decision-log.md
+   87  git add . && git commit -m "Minggu 2: user, group, permission + decision log" && git push
+   88  cd
+   89  sudo poweroff
+   90  lslbk
+   91  lsblk
+   92  sudo vgs
+   93  sudo pvcreate /dev/sdb && sudo pvs
+   94  sudo vgcreate vg_data /dev/sdb && sudo vgs
+   95  sudo lvcreate -L 2G -n lv_storage vg_data && sudo lvs
+   96  sudo mkfs.ext4 /dev/vg_data/lv_storage
+   97  sudo mkdir -p /mnt/data
+   98  sudo mount /dev/vg_data/lv_storage /mnt/data
+   99  df -h /mnt/data
+  100  echo "uji LVM $(date)" | sudo tee /mnt/data/uji.txt
+  101  cat /mnt/data/uji.txt
+  102  lsblk && sudo pvdisplay /dev/sdb && sudo vgdisplay vg_data && sudo lvdisplay /dev/vg_data/lv_storage
+  103  findmnt /var; df -h /var; sudo du -sh /var 2>/dev/null; sudo vgs
+  104  command -v rsync || sudo apt install -y rsync
+  105  sudo lvcreate -L 5G -n var ubuntu-vg
+  106  sudo mkfs.ext4 /dev/ubuntu-vg/var
+  107  sudo mkdir /new_var
+  108  sudo mount /dev/ubuntu-vg/var /new_var
+  109  sudo rsync -aHAX --numeric-ids /var/ /new_var/
+  110  sudo mv /var /old_var
+  111  sudo mkdir /var
+  112  sudo mount --bind /new_var /var
+  113  findmnt /var
+  114  sudo cp /etc/fstab /etc/fstab.bak
+  115  echo '/dev/mapper/ubuntu--vg-var /var ext4 defaults 1 2' | sudo tee -a /etc/fstab
+  116  tail -3 /etc/fstab
+  117  sudo findmnt --verify --verbose
+  118  sudo mount -a && echo "fstab OK, aman untuk reboot"
+  119  sudo reboot
+  120  findmnt /var && df -h /var && sudo journalctl -n 5 --no-pager
+  121  sudo rm -rf /old_var /new_var
+  122  echo '/dev/mapper/vg_data-lv_storage /mnt/data ext4 defaults 0 2' | sudo tee -a /etc/fstab
+  123  sudo findmnt --verify --verbose && sudo mount -a
+  124  df -h /mnt/data && cat /mnt/data/uji.txt
+  125  sudo lvcreate -L 1G -n lv_project ubuntu-vg
+  126  sudo mkfs.ext4 /dev/ubuntu-vg/lv_project
+  127  sudo mkdir -p /mnt/project
+  128  sudo mount /dev/ubuntu-vg/lv_project /mnt/project
+  129  df -h /mnt/project
+  130  sudo lvresize -L 1.5G --resizefs /dev/ubuntu-vg/lv_project
+  131  sudo lvs && df -h /mnt/project
+  132  cd ~/sysadmin-journal-240705096
+  133  mkdir -p minggu-03
+  134  { lsblk; echo; sudo pvs; echo; sudo vgs; echo; sudo lvs; echo; findmnt /var; echo; cat /etc/fstab; } > minggu-03/bukti-lvm.txt
+  135  history | tail -n 100 > minggu-03/command-log.txt
