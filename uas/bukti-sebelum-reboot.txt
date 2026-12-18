@@ -1,0 +1,88 @@
+NIM: 240705096 Digit: 6 Kata: kontrak
+Fri Dec 18 02:50:08 AM UTC 2026
+
+== STORAGE ==
+  LV         VG        Attr       LSize  Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert CTime                     
+  lv_project ubuntu-vg -wi-a-----  1.50g                                                     2026-12-11 08:36:59 +0000 
+  ubuntu-lv  ubuntu-vg -wi-ao---- 10.00g                                                     2026-12-11 04:03:35 +0000 
+  var        ubuntu-vg -wi-ao----  5.00g                                                     2026-12-11 08:31:54 +0000 
+  lv_kontrak vg_data   -wi-ao----  1.50g                                                     2026-12-18 02:31:40 +0000 
+  lv_storage vg_data   -wi-ao----  2.00g                                                     2026-12-11 08:29:38 +0000 
+TARGET       SOURCE                         FSTYPE OPTIONS
+/srv/kontrak /dev/mapper/vg_data-lv_kontrak ext4   rw,relatime
+Filesystem                      Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_kontrak  1.5G   48K  1.4G   1% /srv/kontrak
+/dev/mapper/ubuntu--vg-var /var ext4 defaults 1 2
+/dev/mapper/vg_data-lv_storage /mnt/data ext4 defaults 0 2
+/dev/mapper/vg_data-lv_kontrak /srv/kontrak ext4 defaults 0 2
+/
+   [ ] target exists
+   [ ] source /dev/disk/by-id/dm-uuid-LVM-SNf8padXEsMg89deBeXj1rHZeD7Dcxn77HerGoNdlBT29WW92wjVIrjmfHMpOCeH exists
+   [ ] FS type is ext4
+/boot
+   [ ] target exists
+   [ ] source /dev/disk/by-uuid/4e235ca3-bac7-4812-b654-ff86974e4d4b exists
+   [ ] FS type is ext4
+/var
+   [ ] target exists
+   [ ] source /dev/mapper/ubuntu--vg-var exists
+   [ ] FS type is ext4
+/mnt/data
+   [ ] target exists
+   [ ] source /dev/mapper/vg_data-lv_storage exists
+   [ ] FS type is ext4
+/srv/kontrak
+   [ ] target exists
+   [ ] source /dev/mapper/vg_data-lv_kontrak exists
+   [ ] FS type is ext4
+Success, no errors or warnings detected
+
+== PERMISSION ==
+drwxrws--- 2 root dosen      4096 Dec 18 02:43 /srv/kontrak/dosen-only
+drwx------ 2 root root      16384 Dec 18 02:31 /srv/kontrak/lost+found
+drwxrwsr-x 2 root dosen      4096 Dec 18 02:47 /srv/kontrak/publik
+drwxrws--T 2 root mahasiswa  4096 Dec 18 02:43 /srv/kontrak/tugas
+-rw-r--r-- 1 root root          0 Dec 18 02:33 /srv/kontrak/uji-awal.txt
+dosen:x:1008:dosen1,dosen2
+mahasiswa:x:1009:mhs1,mhs2
+uid=1005(dosen1) gid=1010(dosen1) groups=1010(dosen1),1008(dosen)
+uid=1006(dosen2) gid=1011(dosen2) groups=1011(dosen2),1008(dosen)
+uid=1007(mhs1) gid=1012(mhs1) groups=1012(mhs1),1009(mahasiswa)
+uid=1008(mhs2) gid=1013(mhs2) groups=1013(mhs2),1009(mahasiswa)
+
+== JARINGAN ==
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fefc:eeb5/64 fe80::a00:27ff:fefc:eeb5/64 
+enp0s8           UP             192.168.56.36/24 fe80::a00:27ff:fe81:d3b7/64 
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100 
+10.0.2.3 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100 
+172.16.6.0/24 via 192.168.56.1 dev enp0s8 proto static 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.36 
+network:
+  version: 2
+  ethernets:
+    enp0s8:
+      addresses:
+        - 192.168.56.36/24
+      routes:
+        - to: 172.16.6.0/24
+          via: 192.168.56.1
+
+== FIREWALL ==
+table inet filter { # handle 1
+	chain input { # handle 1
+		type filter hook input priority filter; policy accept;
+		tcp dport 22 accept # handle 2
+		ip saddr 192.168.56.1 tcp dport 8096 accept # handle 3
+		tcp dport 8096 drop # handle 4
+	}
+}
+Netid State  Recv-Q Send-Q    Local Address:Port Peer Address:PortProcess                                   
+udp   UNCONN 0      0         127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=726,fd=13))
+udp   UNCONN 0      0      10.0.2.15%enp0s3:68        0.0.0.0:*    users:(("systemd-network",pid=724,fd=19))
+tcp   LISTEN 0      128             0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=800,fd=3))            
+tcp   LISTEN 0      4096      127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=726,fd=14))
+tcp   LISTEN 0      5               0.0.0.0:8096      0.0.0.0:*    users:(("python3",pid=1587,fd=3))        
+tcp   LISTEN 0      128                [::]:22           [::]:*    users:(("sshd",pid=800,fd=4))            

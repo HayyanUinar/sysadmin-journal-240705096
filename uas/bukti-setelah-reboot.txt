@@ -1,0 +1,24 @@
+SETELAH REBOOT
+Fri Dec 18 02:51:30 AM UTC 2026
+2026-12-18 02:50:53
+-2 84da993fae484b42a9ba250e92de2536 Fri 2026-12-18 02:17:05 UTC—Fri 2026-12-18 02:25:25 UTC
+-1 7d8fe78ce93248b68621280c99f6055c Fri 2026-12-18 02:28:58 UTC—Fri 2026-12-18 02:50:39 UTC
+ 0 086a5ce4788c496e993a8cc04083f1df Fri 2026-12-18 02:50:50 UTC—Fri 2026-12-18 02:51:32 UTC
+TARGET       SOURCE                         FSTYPE OPTIONS
+/srv/kontrak /dev/mapper/vg_data-lv_kontrak ext4   rw,relatime
+Filesystem                      Size  Used Avail Use% Mounted on
+/dev/mapper/vg_data-lv_kontrak  1.5G   48K  1.4G   1% /srv/kontrak
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             10.0.2.15/24 metric 100 fd17:625c:f037:2:a00:27ff:fefc:eeb5/64 fe80::a00:27ff:fefc:eeb5/64 
+enp0s8           UP             192.168.56.36/24 fe80::a00:27ff:fe81:d3b7/64 
+default via 10.0.2.2 dev enp0s3 proto dhcp src 10.0.2.15 metric 100 
+10.0.2.0/24 dev enp0s3 proto kernel scope link src 10.0.2.15 metric 100 
+10.0.2.2 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100 
+10.0.2.3 dev enp0s3 proto dhcp scope link src 10.0.2.15 metric 100 
+172.16.6.0/24 via 192.168.56.1 dev enp0s8 proto static 
+192.168.56.0/24 dev enp0s8 proto kernel scope link src 192.168.56.36 
+drwxrws--- 2 root dosen      4096 Dec 18 02:43 /srv/kontrak/dosen-only
+drwx------ 2 root root      16384 Dec 18 02:31 /srv/kontrak/lost+found
+drwxrwsr-x 2 root dosen      4096 Dec 18 02:47 /srv/kontrak/publik
+drwxrws--T 2 root mahasiswa  4096 Dec 18 02:43 /srv/kontrak/tugas
+-rw-r--r-- 1 root root          0 Dec 18 02:33 /srv/kontrak/uji-awal.txt
